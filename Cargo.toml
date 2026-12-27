@@ -1,0 +1,39 @@
+[package]
+name = "oxi-env-exec"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100.1"
+license = "Apache-2.0"
+description = "Hardened Linux exec wrapper that injects tmpfs/ramfs and optional in-memory age secrets via environment variables or sealed memfd descriptors while preserving PID 1"
+repository = "https://github.com/NDDev-Technocracy-OpenNetwork/oxi-env-exec"
+readme = "README.md"
+keywords = ["security", "secrets", "linux", "memfd", "exec"]
+categories = ["command-line-utilities", "os::linux-apis"]
+
+[features]
+default = []
+age = ["dep:age"]
+
+[dependencies]
+zeroize = { version = "1.9.2", default-features = false, features = ["alloc"] }
+age = { version = "0.13.0", optional = true, default-features = false, features = ["armor", "legacy"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+nix = { version = "0.32.0", default-features = false, features = ["fs", "process", "resource", "user"] }
+
+[[test]]
+name = "age_suite"
+required-features = ["age"]
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[profile.release]
+panic = "abort"
+strip = true
+lto = true
+codegen-units = 1

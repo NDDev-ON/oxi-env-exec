@@ -1,0 +1,36 @@
+# cargo-deny configuration for oxi-env-exec (Apache-2.0)
+
+[graph]
+all-features = true
+
+[advisories]
+ignore = []
+
+[licenses]
+confidence-threshold = 0.8
+allow = [
+    "Apache-2.0",
+    "MIT",
+    "BSD-3-Clause",
+    "Unicode-3.0",
+    "Unlicense",
+]
+exceptions = []
+
+[bans]
+multiple-versions = "allow"
+wildcards = "deny"
+allow-wildcard-paths = true
+deny = [
+    { crate = "openssl", reason = "No OpenSSL dependency allowed; keep binary pure Rust and static-friendly" },
+    { crate = "openssl-sys", reason = "No OpenSSL dependency allowed; keep binary pure Rust and static-friendly" },
+    { crate = "native-tls", reason = "No native-tls dependency allowed" },
+    { crate = "ring", reason = "Cryptography must use audited pure-Rust standard crates (no ring/rsa/OpenSSL)" },
+    { crate = "rsa", reason = "Cryptography must use audited pure-Rust standard crates (no ring/rsa/OpenSSL)" },
+]
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+allow-git = []
