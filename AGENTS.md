@@ -1,4 +1,4 @@
-# Oxi Env Exec (`NDDev-Technocracy-OpenNetwork/oxi-env-exec`)
+# Oxi Env Exec (`NDDev-ON/oxi-env-exec`)
 
 Hardened Linux secret-injection `exec` wrapper with a minimal `tmpfs`/`ramfs` core (`default = []`), sealed `memfd` FD delivery, and opt-in in-memory `age` decryption (`--features age`).
 
